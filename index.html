@@ -77,7 +77,7 @@ THE SOFTWARE.
   <span>&gt; COMBINE ERROR</span>
   <progress aria-label="Game download" value="0" max="100" style="width:100%;accent-color:#ffda55"></progress>
   <output style="color:white;font-size:14px">CONNECTING…</output>
-</div></div><canvas id="view"></canvas><canvas id="panel" tabindex="0" aria-label="N switches Normal and Hard. Enter starts, K skips. Enter a merge order with 1, 2 and 3, then L to lock. Move with WASD or arrows, attack or catch on white with E or J. Wait while locked. After the last catch tap E three times. Press Q or Space for Finish or Break when lit. R resets. Drag or press the square brackets to orbit. O plays the opening and returns. P opens WANTED. G starts Premium Support. Tap or press Q or Space repeatedly to charge. H returns to the title."></canvas>
+</div></div><canvas id="view"></canvas><canvas id="panel" tabindex="0" aria-label="N cycles STORY / NORMAL / HARD. On the title screen Enter builds a robot and K runs the episode. During the episode K skips to assembly. Enter a merge order with 1, 2 and 3, then L to lock. Move with WASD or arrows, attack or catch on white with E or J. Wait while locked. After the last catch tap E three times. Press Q or Space for Finish or Break when lit. R resets. Drag or press the square brackets to orbit. O plays the opening and returns. P opens WANTED. G starts Premium Support. Tap or press Q or Space repeatedly to charge. H returns to the title."></canvas>
 <style>
 #openCredits,#creditSheet{font-family:ui-monospace,Menlo,Consolas,monospace}
 #openCredits{position:fixed;top:calc(env(safe-area-inset-top) + 72px);right:calc(env(safe-area-inset-right) + 19px);z-index:4;min-height:40px;padding:7px 12px;background:#0b1221ee;border:1px solid #697990;color:#fff;border-radius:8px;font-size:14px;font-weight:800;letter-spacing:.025em;cursor:pointer}
@@ -144,12 +144,15 @@ THE SOFTWARE.
 window.BUILD_STEP=7;
 const recovery=document.querySelector('#error');
 recovery.querySelector('button').onclick=()=>location.reload();
+let webglFailure=false;
 window.showGameError=message=>{
+  if(webglFailure)message='This game needs WebGL. Turn on hardware acceleration or try another browser.';
   recovery.firstElementChild.textContent=message;
   recovery.hidden=false;
 };
 window.addEventListener('error',e=>{
   if(e.target instanceof HTMLMediaElement)return;
+  if(/^Error creating WebGL context[. ]/.test(e.error?.message||''))webglFailure=true;
   window.showGameError('Game interrupted. Reload to restart. If the problem continues, check the connection and WebGL.');
 },true);
 </script>
@@ -195,13 +198,13 @@ window.addEventListener('error',e=>{
   try{
     let parts;
     if(typeof DecompressionStream==='function'){
-      try{parts=await readCore('game.bin',467333)}
+      try{parts=await readCore('game.bin',467480)}
       catch(error){
         console.warn('[COMBINE ERROR] Retrying game.json after '+stage,error);
         label.textContent='RETRYING…';
       }
     }
-    if(!parts)parts=await readCore('game.json',1545264);
+    if(!parts)parts=await readCore('game.json',1545704);
     progress(100);
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     for(const [i,text] of parts.entries()){
