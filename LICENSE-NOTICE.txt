@@ -1,0 +1,2 @@
+Project code under MIT. Characters, drawings, designs and audio reserved. See LICENSE.
+Three.js r149 is covered by vendor/THREE-LICENSE.txt.

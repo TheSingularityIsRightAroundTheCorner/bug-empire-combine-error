@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>COMBINE ERROR / Last Warrior</title>
+<style>
+*{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overflow:hidden;background:#172335;color:white;font:bold 16px system-ui;width:100%;height:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{outline:none}#error{z-index:20;position:fixed;top:40%;width:100%;padding:6%;background:#162335;text-align:center}
+#inputs{position:fixed;left:-9999px}
+</style><!--
+Project code — MIT License
+
+Copyright © 2026 The Singularity Is Coming
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Reserved creative material
+
+Copyright © 2026 The Singularity Is Coming. All rights reserved.
+
+The MIT grant above applies to the original software code. It excludes the
+characters, character likenesses, concept drawings, WANTED poster artwork,
+costume and robot designs, vehicle designs, story, dialogue, recorded voices
+and music. The reservation includes designs expressed as procedural geometry
+or data, and artwork and recordings embedded in source files or HTML.
+You may reuse the software under the MIT terms. Supply your own creative
+assets when distributing a derivative unless separately authorized to use
+these materials. Third-party components retain their own license terms.
+
+Three.js r149 is distributed under its accompanying MIT license.
+
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+</head>
+<body><div id="bootScreen" style="position:fixed;inset:0;z-index:10;display:grid;place-content:center;background:#090d17;color:#ffda55;font:600 clamp(13px,2vw,21px) Menlo,monospace;pointer-events:none"><div role="status" style="width:min(78vw,340px);display:grid;gap:12px">
+  <span>&gt; COMBINE ERROR</span>
+  <progress aria-label="Game download" value="0" max="100" style="width:100%;accent-color:#ffda55"></progress>
+  <output style="color:white;font-size:14px">CONNECTING…</output>
+</div></div><canvas id="view"></canvas><canvas id="panel" tabindex="0" aria-label="N switches Normal and Hard. Enter starts, K skips. Enter a merge order with 1, 2 and 3, then L to lock. Move with WASD or arrows, attack or catch on white with E or J. Wait while locked. After the last catch tap E three times. Press Q or Space for Finish or Break when lit. R resets. Drag or press the square brackets to orbit. O plays the opening and returns. P opens WANTED. G starts Premium Support. Tap or press Q or Space repeatedly to charge. H returns to the title."></canvas>
+<style>
+#openCredits,#creditSheet{font-family:ui-monospace,Menlo,Consolas,monospace}
+#openCredits{position:fixed;top:calc(env(safe-area-inset-top) + 72px);right:calc(env(safe-area-inset-right) + 19px);z-index:4;min-height:40px;padding:7px 12px;background:#0b1221ee;border:1px solid #697990;color:#fff;border-radius:8px;font-size:14px;font-weight:800;letter-spacing:.025em;cursor:pointer}
+#openCredits kbd,#closeCredits kbd{display:inline-block;background:#ffda55;color:#13151e;border-radius:4px;padding:3px 6px;margin-right:7px;font:800 14px ui-monospace,monospace}
+#openCredits:hover,#openCredits:focus-visible,#closeCredits:focus-visible{outline:3px solid #ffda55;outline-offset:2px}
+#creditSheet{width:min(572px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-height:calc(100% - 38px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:clamp(16px,4vmin,29px);border:1px solid #586b85;border-top:4px solid #ffda55;border-radius:12px;background:#0c1523;color:#f5f7fd;box-shadow:0 20px 64px #0009;overflow:auto;overscroll-behavior:contain;font-weight:500}
+#creditSheet,#creditSheet *{touch-action:pan-y}
+#creditSheet::backdrop{background:#040914c9}
+#creditSheet .tag{color:#85ecd7;font-weight:750;font-size:13px;letter-spacing:.09em}
+#creditSheet h2{margin:7px 0 18px;font-size:clamp(21px,4vmin,30px);font-weight:900;line-height:1.15}
+#creditSheet p{font:500 clamp(15px,2vmin,17px)/1.5 system-ui,sans-serif;margin:10px 0}
+#creditSheet .notice{border-top:1px solid #40516b;padding-top:14px;margin-top:16px;color:#d8e2ef}
+#creditSheet .music{color:#ffde73;font-weight:700}
+#closeCredits{background:#26354d;padding:10px 16px;margin-top:9px;border-radius:7px;font:800 14px ui-monospace,monospace;color:white;cursor:pointer;border:1px solid #53647a}
+@media(max-width:689px),(max-height:589px){#openCredits{top:calc(env(safe-area-inset-top) + 57px);right:calc(env(safe-area-inset-right) + 12px);font-size:12px;min-height:40px;padding:6px 10px}}
+@media(max-height:450px){#creditSheet{width:min(764px,calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right)));padding:14px 18px}#creditSheet h2{font-size:22px;margin:4px 0 10px}#creditSheet p{font-size:14px;line-height:1.38;margin:6px 0}#creditSheet .notice{padding-top:8px;margin-top:8px}#closeCredits{margin-top:3px}}
+@media(max-width:350px){#creditSheet{padding:12px}#creditSheet h2{margin-bottom:10px}#creditSheet p{line-height:1.4;margin:8px 0}#creditSheet .notice{padding-top:10px;margin-top:10px}}
+</style>
+<button id="openCredits" hidden type="button" aria-haspopup="dialog" aria-controls="creditSheet" aria-keyshortcuts="I"><kbd>I</kbd>CREDITS</button>
+<dialog id="creditSheet" aria-labelledby="creditsTitle">
+  <div class="tag">&gt; BUG EMPIRE / CREDITS</div>
+  <h2 id="creditsTitle">COMBINE ERROR</h2>
+  <p class="music">Music created by the author with Suno (paid plan).</p>
+  <p>Speech generated with Kokoro-82M. Graphics powered by Three.js.</p>
+  <p class="notice">Unofficial parody. Not sponsored by or affiliated with Unity Technologies, Google, Anthropic, OpenAI or xAI. Unity is a trademark or registered trademark of Unity Technologies or its affiliates in the U.S. and elsewhere. All other trademarks belong to their respective owners.</p>
+  <button id="closeCredits" type="button" autofocus><kbd>ESC</kbd>BACK</button>
+</dialog>
+<script>
+(()=>{
+  const open=document.getElementById('openCredits'), sheet=document.getElementById('creditSheet');
+  const back=document.getElementById('closeCredits');
+  // On rotation the safe area may settle a frame after the viewport.
+  const padding=()=>getComputedStyle(document.body).padding;
+  let inset=padding();
+  window.addEventListener('resize',()=>{inset=padding()});
+  if(window.ResizeObserver)new ResizeObserver(()=>{
+    if(padding()!==inset)window.dispatchEvent(new Event('resize'));
+  }).observe(document.body);
+  const close=()=>{sheet.close();document.getElementById('panel').focus({preventScroll:true})};
+  open.onclick=()=>{sheet.showModal();sheet.scrollTop=0};
+  back.onclick=close;
+  sheet.addEventListener('cancel',e=>{e.preventDefault();close()});
+  window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
+    if(sheet.open){
+      e.stopImmediatePropagation();
+      if(['Escape','KeyI','Enter','KeyQ','Space'].includes(e.code)){e.preventDefault();if(!e.repeat)close()}
+      return;
+    }
+    if(open.hidden||!document.getElementById('opening')?.hidden)return;
+    if(e.code==='KeyI'||(e.target===open&&['KeyQ','Space','Enter'].includes(e.code))){
+      e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)open.click();
+    }
+  },true);
+})();
+</script>
+<div id="inputs"></div><div id="error" role="alert" hidden><div></div><button type="button">Reload game</button></div>
+<div id="filmNote" role="status" hidden>Opening unavailable. Check the connection and try again.</div>
+<style>
+#error button{font:700 16px monospace;padding:12px 20px;margin:14px;background:#ffda55;color:#101623;border:0;border-radius:6px}
+#filmNote{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 60px);left:10%;width:80%;padding:12px;text-align:center;background:#101623;color:#ffda55;pointer-events:none}
+</style>
+<script>
+window.BUILD_STEP=7;
+const recovery=document.querySelector('#error');
+recovery.querySelector('button').onclick=()=>location.reload();
+window.showGameError=message=>{
+  recovery.firstElementChild.textContent=message;
+  recovery.hidden=false;
+};
+window.addEventListener('error',e=>{
+  if(e.target instanceof HTMLMediaElement)return;
+  window.showGameError('Game interrupted. Reload to restart. If the problem continues, check the connection and WebGL.');
+},true);
+</script>
+<script>
+// HTTP may already have decoded gzip, even for a file named game.bin.
+(async function boot(){
+  const screen=document.getElementById('bootScreen');
+  const label=screen.querySelector('output'),bar=screen.querySelector('progress');
+  let stage='game.bin';
+  function progress(n){
+    bar.value=n;
+    label.textContent=n<100?'LOADING   '+n+'%':'STARTING…';
+  }
+  function get(path,size){
+    return new Promise((resolve,reject)=>{
+      const xhr=new XMLHttpRequest();
+      xhr.open('GET',path);
+      xhr.responseType='arraybuffer';
+      xhr.onprogress=e=>progress(Math.min(99,Math.floor(e.loaded*100/size)));
+      xhr.timeout=120000;
+      xhr.onerror=()=>reject(Error('Network or origin error'));
+      xhr.ontimeout=()=>reject(Error('Request timed out'));
+      xhr.onload=()=>xhr.status===200?resolve(xhr.response):reject(Error('HTTP '+xhr.status));
+      xhr.send();
+    });
+  }
+  async function readCore(path,size){
+    stage=path;
+    const bytes=new Uint8Array(await get(path,size));
+    const packed=bytes[0]===0x1f&&bytes[1]===0x8b;
+    stage=path+' / '+bytes.length+' bytes / '+(packed?'gzip':'JSON');
+    let data=bytes;
+    if(packed){
+      if(typeof DecompressionStream!=='function')throw Error('No gzip decoder');
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      data=await new Response(stream).arrayBuffer();
+    }
+    const parts=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data));
+    if(!Array.isArray(parts)||parts.length!==40||parts.some(t=>typeof t!=='string'||!t.trim()))
+      throw Error('Unexpected script bundle');
+    return parts;
+  }
+  try{
+    let parts;
+    if(typeof DecompressionStream==='function'){
+      try{parts=await readCore('game.bin',467333)}
+      catch(error){
+        console.warn('[COMBINE ERROR] Retrying game.json after '+stage,error);
+        label.textContent='RETRYING…';
+      }
+    }
+    if(!parts)parts=await readCore('game.json',1545264);
+    progress(100);
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    for(const [i,text] of parts.entries()){
+      stage='script '+(i+1)+' of '+parts.length;
+      const script=document.createElement('script');
+      script.textContent=text;
+      document.body.appendChild(script);
+      if(!recovery.hidden)throw Error('Startup interrupted');
+    }
+    stage='initialization';
+    if(document.getElementById('bootScreen'))throw Error('Title did not initialize');
+  }catch(error){
+    console.error('[COMBINE ERROR] Startup failed at '+stage,error);
+    screen.remove();
+    window.showGameError('Cannot start at '+stage+'. Check the connection and WebGL, then reload.');
+  }
+})();
+</script>
+</body></html>
